@@ -39,3 +39,5 @@ Selecting, filtering, sorting and grouping data with Pandas
 Calculating statistics, labeling values and normalizing data with NumPy
 Organizing code into functions
 Using Git branches and publishing the project on GitHub
+## Author
+Abdelrahman Hammad
