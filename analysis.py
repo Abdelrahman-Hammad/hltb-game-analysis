@@ -14,6 +14,7 @@ def inspect_data(df):
     print(df.dtypes)
     print("Missing values in the dataset:")
     print(df.isnull().sum())
+    print("Duplicate rows:", df.duplicated().sum())
     return df
 
 
@@ -40,6 +41,8 @@ def clean_data(df):
     print("\n Missing Values After Cleaning Data:")
     print(df.isna().sum())
     df = df.reset_index(drop=True)
+    os.makedirs("results", exist_ok=True)
+    df.to_csv("results/cleaned_games.csv", index=False)
     return df
 
 
