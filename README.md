@@ -41,3 +41,6 @@ Organizing code into functions
 Using Git branches and publishing the project on GitHub
 ## Author
 Abdelrahman Hammad
+
+## Results
+The grouped summary table in results/summary.csv compares game count, mean, and median Main Story hours across game types, showing Base Games average 8.42 hours while DLC/Expansion entries average 3.70 hours. The Main_Story_Zscore column standardizes playtime relative to the mean (8.21 hours) and standard deviation (12.35 hours), making it easy to spot unusually long or short games.
