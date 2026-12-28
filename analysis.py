@@ -1,5 +1,7 @@
 import pandas as pd
 import numpy as np
+import os
+import matplotlib.pyplot as plt
 
 
 def inspect_data(df):
@@ -58,6 +60,8 @@ def pandas_analysis(df):
     print("\n Stats Grouped by Game Type ")
     type_stats = df.groupby("Type")["Main Story"].agg(["count", "mean", "median"])
     print(type_stats.round(2))
+    os.makedirs("results", exist_ok=True)
+    type_stats.round(2).to_csv("results/summary.csv")
     return df
 
 
@@ -77,13 +81,32 @@ def numpy_analysis(df):
     print(f"\n Threshold Labeling (np.where, > 20h) ")
     print(f"Long games: {long_count} | Short/Medium games: {len(length_label) - long_count}")
     normalized_story = (main_story - np_mean) / np_std
+    df["Main_Story_Zscore"] = normalized_story
+    print(df[["title", "Main Story", "Main_Story_Zscore"]].head(5))
     print("\n Normalized Main Story (first 5 values) ")
     print(np.round(normalized_story[:5], 3))
     print(f"Normalized mean: {normalized_story.mean():.4f} | std: {normalized_story.std():.4f}")
 
+def create_pie_chart(df):
+    main = df["Main Story"].to_numpy()
+    counts = [
+        np.sum(main <= 5),
+        np.sum((main > 5) & (main <= 10)),
+        np.sum((main > 10) & (main <= 20)),
+        np.sum(main > 20),
+    ]
+    labels = ["Short (<=5h)", "Medium (5-10h)", "Long (10-20h)", "Very Long (>20h)"]
+    colors = ["#4C9F70", "#3B82F6", "#F59E0B", "#EF4444"]
+
+    plt.pie(counts, labels=labels, colors=colors, autopct="%1.1f%%",
+            startangle=90, wedgeprops={"width": 0.45, "edgecolor": "white"})
+    plt.title(f"Main Story Length ({len(df)} games, avg {main.mean():.1f}h)")
+    plt.savefig("results/playtime_pie_chart.png", bbox_inches="tight")
+    plt.close()
 
 df = pd.read_csv("data/all-games.csv")
 df = inspect_data(df)
 df = clean_data(df)
 df = pandas_analysis(df)
 numpy_analysis(df)
+create_pie_chart(df)
